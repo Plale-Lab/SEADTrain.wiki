@@ -37,33 +37,33 @@ Each student has a preinstalled VM. We are giving a list of PIDs and going to as
     * Log- in to the D2I-DEV VM using your credentials (ssh seadtrn@d2i-dev.d2i.indiana.edu)
     * Check whether the instance is running.
  
-    You can check that using below command
+        You can check that using below command
 
-    **_ps –ef|grep mqtt_**
-
-
-    If not follow these steps.
-
-    **_cd mqtt-client/_**
-
-    **_nohup ./target/mqtt-client daily > /dev/null 2>&1& (run the instance)_**
+        **_ps –ef|grep mqtt_**
 
 
+        If not follow these steps.
 
-    you can see the downloaded data in “sensordata” directory
+        **_cd mqtt-client/_**
 
-    **_cd sensordata/_**
+        **_nohup ./target/mqtt-client daily > /dev/null 2>&1& (run the instance)_**
 
-    mqtt-client gets data and saves it according to the day and device. Each folder contains data of a particular 
-    day. Number of files will represent number of devices in each folder.
 
-    Screenshots of one of the file output, file list and folder list are below.
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="25%" height="25%" />	
+        you can see the downloaded data in “sensordata” directory
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/file-struct.png" width="80%" height="80%" />
+        **_cd sensordata/_**
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/row-data sample.png" width="70%" height="70%" />
+        mqtt-client gets data and saves it according to the day and device. Each folder contains data of a particular 
+        day. Number of files will represent number of devices in each folder.
+
+        Screenshots of one of the file output, file list and folder list are below.
+
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="25%" height="25%" />	
+
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/file-struct.png" width="80%" height="80%" />
+
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/row-data sample.png" width="70%" height="70%" />
 
 
 
@@ -79,12 +79,12 @@ Each student has a preinstalled VM. We are giving a list of PIDs and going to as
     * For that, we need to send a POST request with the given json input. The SEAD client will then create RO for daily feed. Please replace the correct values for the given parameters.
 No need to change the project and repository values (they are pre-fixed).
 
-    POST URL: http://d2i-dev.d2i.indiana.edu:8080/sead-client/rest/streamro
+        POST URL: http://d2i-dev.d2i.indiana.edu:8080/sead-client/rest/streamro
 
 
 
 
-    JSON Input:
+        JSON Input:
 {
 "folder" : "/u/seadtrn/mqtt-java-client/publish_sensordata/2017-06-25/",
 "project" : "airbox",
@@ -94,18 +94,18 @@ No need to change the project and repository values (they are pre-fixed).
 "repository" : "iusc-azure"
 }
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-request.png" width="50%" height="50%" />	
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-request.png" width="50%" height="50%" />	
  
 
     * After running the post request, it will give you a success message like above to indicate that RO published successfully. You can verify this using the below status output UI.
 http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82a-cd3c-4200-a5e4-42d175d1ebc0
 
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-publish.png" width="50%" height="50%" />	
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-publish.png" width="50%" height="50%" />	
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="50%" height="50%" />	
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="50%" height="50%" />	
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
 
 
 4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The Picture 4.1 describes the content of the root PID. 
