@@ -34,8 +34,8 @@ Each student has a preinstalled VM. We are giving a list of PIDs and going to as
 ## SEADTrain Workflow Steps
 
 1. Download airbox sensor data as a raw data in our D2I-DEV VM 
-* Log- in to the D2I-DEV VM using your credentials (ssh seadtrn@d2i-dev.d2i.indiana.edu)
-* Check whether the instance is running.
+    * Log- in to the D2I-DEV VM using your credentials (ssh seadtrn@d2i-dev.d2i.indiana.edu)
+    * Check whether the instance is running.
  
     You can check that using below command
 
@@ -76,7 +76,7 @@ Each student has a preinstalled VM. We are giving a list of PIDs and going to as
  
 3. SEAD Client checks the directory timely, for new files.  if any new files are found, it will chunk and publish through SEAD Curbee. It gives output of daily feed as one RO ("each RO is an aggregation of daily data for each device").
  
-* For that, we need to send a POST request with the given json input. The SEAD client will then create RO for daily feed. Please replace the correct values for the given parameters.
+    * For that, we need to send a POST request with the given json input. The SEAD client will then create RO for daily feed. Please replace the correct values for the given parameters.
 No need to change the project and repository values (they are pre-fixed).
 
     POST URL: http://d2i-dev.d2i.indiana.edu:8080/sead-client/rest/streamro
@@ -97,7 +97,7 @@ No need to change the project and repository values (they are pre-fixed).
     <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-request.png" width="50%" height="50%" />	
  
 
-* After running the post request, it will give you a success message like above to indicate that RO published successfully. You can verify this using the below status output UI.
+    * After running the post request, it will give you a success message like above to indicate that RO published successfully. You can verify this using the below status output UI.
 http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82a-cd3c-4200-a5e4-42d175d1ebc0
 
 
