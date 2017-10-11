@@ -37,32 +37,33 @@ Each student has a preinstalled VM. We are giving a list of PIDs and going to as
 * Log- in to the D2I-DEV VM using your credentials (ssh seadtrn@d2i-dev.d2i.indiana.edu)
 * Check whether the instance is running.
  
-You can check that using below command
+    You can check that using below command
 
-**_ps –ef|grep mqtt_**
-
-
-If not follow these steps.
-
-**_cd mqtt-client/_**
-
-**_nohup ./target/mqtt-client daily > /dev/null 2>&1& (run the instance)_**
+    **_ps –ef|grep mqtt_**
 
 
+    If not follow these steps.
 
-you can see the downloaded data in “sensordata” directory
+    **_cd mqtt-client/_**
 
-**_cd sensordata/_**
+    **_nohup ./target/mqtt-client daily > /dev/null 2>&1& (run the instance)_**
 
-mqtt-client gets data and saves it according to the day and device. Each folder contains data of a particular day. Number of files will represent number of devices in each folder.
 
-Screenshots of one of the file output, file list and folder list are below.
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="25%" height="25%" />	
+    you can see the downloaded data in “sensordata” directory
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/file-struct.png" width="80%" height="80%" />
+    **_cd sensordata/_**
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/row-data sample.png" width="50%" height="50%" />
+    mqtt-client gets data and saves it according to the day and device. Each folder contains data of a particular 
+    day. Number of files will represent number of devices in each folder.
+
+    Screenshots of one of the file output, file list and folder list are below.
+
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="25%" height="25%" />	
+
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/file-struct.png" width="80%" height="80%" />
+
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/row-data sample.png" width="70%" height="70%" />
 
 
 
@@ -70,7 +71,7 @@ Screenshots of one of the file output, file list and folder list are below.
 
 2. Copy the data folder for a particular day into another directory (publish_sensordata) that needs to be published by SEAD workflow
 
-**_cp –r sensordata/2017-06-25 publish_sensordata/_**
+    **_cp –r sensordata/2017-06-25 publish_sensordata/_**
 
  
 3. SEAD Client checks the directory timely, for new files.  if any new files are found, it will chunk and publish through SEAD Curbee. It gives output of daily feed as one RO ("each RO is an aggregation of daily data for each device").
@@ -78,12 +79,12 @@ Screenshots of one of the file output, file list and folder list are below.
 * For that, we need to send a POST request with the given json input. The SEAD client will then create RO for daily feed. Please replace the correct values for the given parameters.
 No need to change the project and repository values (they are pre-fixed).
 
-POST URL: http://d2i-dev.d2i.indiana.edu:8080/sead-client/rest/streamro
+    POST URL: http://d2i-dev.d2i.indiana.edu:8080/sead-client/rest/streamro
 
 
 
 
-JSON Input:
+    JSON Input:
 {
 "folder" : "/u/seadtrn/mqtt-java-client/publish_sensordata/2017-06-25/",
 "project" : "airbox",
@@ -93,30 +94,30 @@ JSON Input:
 "repository" : "iusc-azure"
 }
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-request.png" width="80%" height="80%" />	
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-request.png" width="50%" height="50%" />	
  
 
 * After running the post request, it will give you a success message like above to indicate that RO published successfully. You can verify this using the below status output UI.
 http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82a-cd3c-4200-a5e4-42d175d1ebc0
 
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-publish.png" width="80%" height="80%" />	
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-publish.png" width="50%" height="50%" />	
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="80%" height="80%" />	
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="50%" height="50%" />	
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="80%" height="80%" />
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
 
 
 4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The Picture 4.1 describes the content of the root PID. 
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="80%" height="80%" />
-Picture 4.1: PID with PID Kernel Information
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="80%" height="80%" />
+    Picture 4.1: PID with PID Kernel Information
 * The (a) part shows the unique PID in the handle value. Each object in Handle system would have a unique ID for identifying. While using this Handle URL in http://hdl.handle.net, and choosing Don’t redirect to URLs, you would see the content (PID Kernel Information) of the PID. 
 * Part (b) is a pair of URL type with link of the JSON metadata. This JSON file is saved in Blob repository of Azure, presenting the metadata of the folder of daily device data. 
 * Part (c) is our own defined DTR data type, RDA Strawman. The Strawman contains the seven non-provenance fields, describing minimal information about the folder and the root PID. 
 * Part (d) is the matched information with the part (c).
  
-The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see Picture 4.2.
+    The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see Picture 4.2.
 
 Picture 4.2: Metadata of root PID
  
