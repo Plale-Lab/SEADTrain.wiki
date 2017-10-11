@@ -140,48 +140,48 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
 
     * You can verify the BLOB creation using azure blob storage UI as below.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/blob-storage.png" width="50%" height="50%" />
 
 
 
     * You can verify the PID assignment using SEAD services management console UI.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/sead-output.png" width="50%" height="50%" />
 
 
 
 6. Run the python script with the input of a list of PIDs. It will resolve PIDs and give the output as metadata files and raw data files separately.
 
     * Double click on the assigned .rdp files to logged into VM using your user credentials.
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/vm.png" width="50%" height="50%" />
 
 
     * In the desktop, Open the folder ESIP and open a file called “pid_resolver.py”
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/esip_folder.png" width="50%" height="50%" />
 
 
 
     * In that file change the parameter values according to your need. This could be done by specifying a set of PID values with the comma separator and the local path of the ESIP folder.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/config-detail.png" width="50%" height="50%" />
 
 
 
 
     * Save the “pid_resolver.py” file and double click on the file will run the script automatically. The command window will be closed upon the completion of the process. It will create metadata and raw data files into separate folder like below.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/after_ran_pid_resolver.png" width="50%" height="50%" />
 
 
     * Below is an example for PID resolver sensor raw data output file list.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/files_output.png" width="50%" height="50%" />
 
 
     * PID resolver meta data information is in csv format for the easy look. You can see the snapshot of that below.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/metadata.png" width="50%" height="50%" />
 
 
 7. The raw data file is in .txt format. Our goal is to analyze the raw data using analysis tool called power bi. Since It supports only csv formats, convert those files into csv format using python script.
@@ -189,14 +189,14 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
     * In that folder, there will be 3 python scripts. Open those files one by one and change the local path of the ESIP folder of your VM. save those files.
     * Then double click on “csv-converter.py”. It will convert all downloaded .txt files into .csv format.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/csv-convert.png" width="50%" height="50%" />
 
 
 8. Run another python script to merge multiple csv files (from multiple devices) on a particular day into one csv file.
     * double click on “csv-merge.py”. It will merge every csv files for a day into one csv file.
     * If we need to merge multiple day csv files into one then double click on “final-csv-merge.py”.
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/final_csv.png" width="50%" height="50%" />
 
 9. Import that final.csv file into power bi and analyze the data according to your needs. Some of the snapshots of sample analysis are given below.
     * Open the PowerBI desktop software. its already installed and shortcut is available in the desktop.
@@ -204,11 +204,11 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
     * Once the data is loaded, you can do the analysis like below.
     * Location of the sensor device analysis
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/map_analysis.png" width="50%" height="50%" />
 
 
     * Humidity temperature sensor data analysis with various device
 
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/line-chart.png" width="50%" height="50%" />
 
 
