@@ -103,8 +103,10 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
 
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-publish.png" width="50%" height="50%" />	
 
+        
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="50%" height="50%" />	
 
+        
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="30%" height="30%" />
 
 
@@ -120,6 +122,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
     * Part (d) is the matched information with the part (c).
  
     The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see picture below.
+    
     <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
 
 
@@ -156,6 +159,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
 6. Run the python script with the input of a list of PIDs. It will resolve PIDs and give the output as metadata files and raw data files separately.
 
     * Double click on the assigned .rdp files to logged into VM using your user credentials.
+        
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/vm.png" width="50%" height="50%" />
 
 
