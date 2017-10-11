@@ -112,7 +112,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
 
 4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The picture describes the content of the root PID. 
 
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/root-pid.png" width="50%" height="50%" />
 
 
     
@@ -123,7 +123,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
  
     The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see picture below.
     
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-json.png" width="50%" height="50%" />
 
 
  
@@ -132,7 +132,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
  
     For example, using http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8 (the PID is 11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8) and querying in http://hdl.handle.net, user would get below picture.
  
-    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
+    <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/child-pid.png" width="50%" height="50%" />
 
 
 
