@@ -108,30 +108,33 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="30%" height="30%" />
 
 
-4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The Picture 4.1 describes the content of the root PID. 
+4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The picture describes the content of the root PID. 
 
     <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
-        Picture 4.1: PID with PID Kernel Information
 
+
+    
     * The (a) part shows the unique PID in the handle value. Each object in Handle system would have a unique ID for identifying. While using this Handle URL in http://hdl.handle.net, and choosing Don’t redirect to URLs, you would see the content (PID Kernel Information) of the PID. 
     * Part (b) is a pair of URL type with link of the JSON metadata. This JSON file is saved in Blob repository of Azure, presenting the metadata of the folder of daily device data. 
     * Part (c) is our own defined DTR data type, RDA Strawman. The Strawman contains the seven non-provenance fields, describing minimal information about the folder and the root PID. 
     * Part (d) is the matched information with the part (c).
  
-    The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see Picture 4.2.
+    The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file _**fcfb91dc-5c39-406d-ade2-ac1e470f797f.json into local machine, **_see picture below.
     <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
-        Picture 4.2: Metadata of root PID
+
 
  
+    
     The Chile PIDs list contains the PIDs for multiple devices of a particular day (2017-06-25). Each PID is referencing to a specified device data. 
  
-    For example, using http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8 (the PID is 11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8) and querying in http://hdl.handle.net, user would get below Picture 4.3.
+    For example, using http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8 (the PID is 11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8) and querying in http://hdl.handle.net, user would get below picture.
  
     <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
-        Picture 4.3: PID with PID Kernel Information
 
 
-    The main difference between Picture 4.1 and 4.3 is the URL link (the digitalObjectLocation field). The URL link in 4.1 is referencing to the JSON metadata of root PID; the URL link in 4.3 is referencing to the raw data file of one device. When the user click on the URL link in Picture 4.3 (or browsing the http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8), the browser would automatically download the raw data file into your local machine without any extra process. 
+
+    
+    The main difference between first and third picture is the URL link (the digitalObjectLocation field). The URL link in first picture is referencing to the JSON metadata of root PID; the URL link in third picture is referencing to the raw data file of one device. When the user click on the URL link in third picture (or browsing the http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8), the browser would automatically download the raw data file into your local machine without any extra process. 
 
 5. ROs are published as BLOBs on Azure. PIDs are assigned to each file using IU SEAD with cloud the help of RPID testbed.
     * To run the IU SEAD cloud agent(iusc-azure-agent), go to that particular project folder and run the command below.
