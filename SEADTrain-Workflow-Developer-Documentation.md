@@ -58,9 +58,16 @@ mqtt-client gets data and saves it according to the day and device. Each folder 
 
 Screenshots of one of the file output, file list and folder list are below.
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="80%" height="80%" />	
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/folder-struct.png" width="25%" height="25%" />	
+
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/file-struct.png" width="80%" height="80%" />
+
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/row-data sample.png" width="50%" height="50%" />
+
+
 
  
+
 2. Copy the data folder for a particular day into another directory (publish_sensordata) that needs to be published by SEAD workflow
 
 **_cp –r sensordata/2017-06-25 publish_sensordata/_**
