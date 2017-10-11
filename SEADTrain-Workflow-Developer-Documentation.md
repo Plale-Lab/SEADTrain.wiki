@@ -107,7 +107,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
         <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-status.png" width="50%" height="50%" />	
 
         
-        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="30%" height="30%" />
+        <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/status.png" width="50%" height="50%" />
 
 
 4. At the end of the publishing subsystem, the IU SEAD Cloud would assign PIDs for each ROs. In our architecture, the folder of daily device data is assigned a root PID, which is followed the format of the PID Kernel Information, and internal files are assigned PID using the same way. The picture describes the content of the root PID. 
@@ -137,7 +137,7 @@ http://d2i-dev.d2i.indiana.edu:8081/sead-c3pr/api/researchobjects/airbox-c98ab82
 
 
     
-    The main difference between first and third picture is the URL link (the digitalObjectLocation field). The URL link in first picture is referencing to the JSON metadata of root PID; the URL link in third picture is referencing to the raw data file of one device. When the user click on the URL link in third picture (or browsing the http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8), the browser would automatically download the raw data file into your local machine without any extra process. 
+        The main difference between first and third picture is the URL link (the digitalObjectLocation field). The URL link in first picture is referencing to the JSON metadata of root PID; the URL link in third picture is referencing to the raw data file of one device. When the user click on the URL link in third picture (or browsing the http://hdl.handle.net/11723/test.seadtrain.8a060692-350f-40f8-b1a7-baa9e9be60c8), the browser would automatically download the raw data file into your local machine without any extra process. 
 
 5. ROs are published as BLOBs on Azure. PIDs are assigned to each file using IU SEAD with cloud the help of RPID testbed.
     * To run the IU SEAD cloud agent(iusc-azure-agent), go to that particular project folder and run the command below.
