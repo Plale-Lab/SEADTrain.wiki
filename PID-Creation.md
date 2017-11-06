@@ -2,6 +2,10 @@
 
 ### PID assignment using RPID (“rapid”) Testbed
 
+* Store PID Kernel Information in Local Handle Service.
+* Utilize Data Type Registry (DTR), endorsed by RDA, to store the profile of PID Kernel Information.
+* Utilize PIT API, endorsed by RDA, as an SDK of tools for clients to interact with PID infrastructure.
+
 <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/rda-rpid-testbed.png" width="60%" height="60%"/>
 
 ### Handle System Resolution
@@ -22,9 +26,11 @@
    * 11723.9.test.<proj name>  :  assigned to projects
 
 ### Kernel Information
-* defined by a profile stored to the Data Type Registry
-* pointer to the type of the data object
-* pointer to the data object
+* Defined by a profile stored to the Data Type Registry.
+* Pointer to the type of the data object.
+* Pointer to the data object.
+
+Kernel Information uses the Strawman profile as inside metadata. It describing PID with human-readable information. Some sample important Kernel information detail display in the table below.
 
 <table>
 <tbody>
@@ -66,15 +72,17 @@ Distinguishing metadata from data objects is a client decision within a particul
 </tbody>
 </table>
 
-### PID Explanation
+### PIDs
 
-PID assigned with a global unique id with minimal metadata information
+* Persistent Identifiers (PIDs) are globally unique IDs with a strong governance structure around them to ensure resolving authority. Our work uses the Handle System for PIDs.
+* The Handle allows for a small amount of extensible defining metadata (that we call PID kernel information).  This information, defined wisely, can enable an entirely new ecosystem of data services operating at Internet speeds.
+* PID assigned with a global unique id with minimal metadata information.
 
 <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/pid_explanation.png" width="80%" height="80%"/>
 
 ### Assigning PIDs to an RO
 
-First the RO is assign a PID that we call the Root PID
+First the RO is assign a PID that we call the Root PID.
 
 <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/root_pid.png" width="100%" height="100%"/>
 
@@ -85,7 +93,7 @@ First the RO is assign a PID that we call the Root PID
 
 The most important part in PID Kernel Information (PID) is part (d). Users could find the further information by browsing the digitalObjectLocation URL (the same URL link in part (b)). When the user click on the digitalObjectLocation, he would download a JSON file "fcfb91dc-5c39-406d-ade2-ac1e470f797f.json" into local machine. The sample json file format is below.
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-json.png" width="60%" height="60%"/>
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/ro-json.png" width="100%" height="100%"/>
 
 
 
@@ -93,11 +101,11 @@ The internal files are assigned Child PIDs.
 
 <img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/child_pid.png" width="100%" height="100%"/>
 
-* The URL link in Child PID is referencing to the raw data file of one device
-* Child PIDs are stored to a single ORE map file that is associated with the parent (RO)
-* The parent maintains rich metadata about the RO; the children have only PID Kernel Information about them
+* The URL link in Child PID is referencing to the raw data file of one device.
+* Child PIDs are stored to a single ORE map file that is associated with the parent (RO).
+* The parent maintains rich metadata about the RO; the children have only PID Kernel Information about them.
 
 ### PIDs Relationship
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/pid_relationship.png" width="60%" height="60%"/>
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/pid_relationship.png" width="100%" height="100%"/>
 
