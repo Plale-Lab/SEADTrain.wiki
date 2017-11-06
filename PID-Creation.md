@@ -10,7 +10,7 @@
 
 ### Handle System Resolution
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/handle-system.png" width="40%" height="40%"/>
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/handle-system.png" width="60%" height="60%"/>
 
 ### PID Kernel Information 
 
