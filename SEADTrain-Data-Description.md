@@ -1,6 +1,6 @@
 The dataset consists of air sensor data collected from devices that are installed mostly in Taiwan by the Airbox Project. In this repository all the datasets are located inside of the "data" directory. For the clear idea abou the data, please find the data folder of tree structure below.
 
-<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/data-tree-structure.png" width="50%" height="50%" />
+<img src="https://github.com/Data-to-Insight-Center/SEADTrain/blob/master/images/data-tree-structure.png" width="100%" height="100%" />
 
 Here "raw data" directory is contained the data which is directly got downloaded from airbox sensors as a csv file. "cleaned data" directory is totally cleaned version of the csv file. Inside of the both directory two type of channels "maps" and "airbox-copy" data sepertated by channels. Inside of the both channels data directory there is monthly data files and one single file. In addition on the raw data you can get daily data as well. Some of the files are larger as those were zipped and uploaded for the easy download.
 
